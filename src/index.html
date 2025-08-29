@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taux Fiscaux Maroc 2025 - Complet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: #F9FAFB;
+            color: #2D3748;
+            line-height: 1.5;
+            padding: clamp(0.8rem, 1.5vw, 1.2rem);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #1F2A44;
+            color: #E2E8F0;
+        }
+
+        .container {
+            max-width: min(95vw, 1200px);
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: #2D6B69;
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            margin-bottom: 1.2rem;
+        }
+
+        .dark-mode h1 {
+            color: #4B9F9C;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .calc-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .calc-section label {
+            font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+            color: #2D3748;
+            font-weight: 600;
+        }
+
+        .dark-mode .calc-section label {
+            color: #E2E8F0;
+        }
+
+        .calc-section select,
+        .calc-section input,
+        .search-box {
+            padding: 0.6rem;
+            border: 1px solid #2D6B69;
+            border-radius: 6px;
+            width: 100%;
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .calc-section input:focus,
+        .search-box:focus {
+            outline: none;
+            border-color: #F28C38;
+            box-shadow: 0 0 5px rgba(242, 140, 56, 0.3);
+        }
+
+        .dark-mode .calc-section select,
+        .dark-mode .calc-section input,
+        .dark-mode .search-box {
+            border-color: #4B9F9C;
+            background-color: #2D3748;
+            color: #E2E8F0;
+        }
+
+        .calc-section button {
+            background-color: #2D6B69;
+            color: #fff;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .dark-mode .calc-section button {
+            background-color: #4B9F9C;
+        }
+
+        .calc-section button:hover {
+            background-color: #1E4B4A;
+            transform: translateY(-2px);
+        }
+
+        .dark-mode .calc-section button:hover {
+            background-color: #3A7C7A;
+        }
+
+        .calc-result {
+            margin-top: 0.5rem;
+            font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+            color: #2D6B69;
+            background: #fff;
+            padding: 0.5rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark-mode .calc-result {
+            color: #4B9F9C;
+            background: #2D3748;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .export-buttons button,
+        .theme-toggle,
+        .reset-button {
+            background-color: #2D6B69;
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .dark-mode .export-buttons button,
+        .dark-mode .theme-toggle,
+        .dark-mode .reset-button {
+            background-color: #4B9F9C;
+        }
+
+        .export-buttons button:hover,
+        .theme-toggle:hover,
+        .reset-button:hover {
+            background-color: #F28C38;
+            transform: translateY(-2px);
+        }
+
+        .dark-mode .export-buttons button:hover,
+        .dark-mode .theme-toggle:hover,
+        .dark-mode .reset-button:hover {
+            background-color: #F28C38;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode table {
+            background: #2D3748;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        th, td {
+            padding: clamp(0.5rem, 1vw, 0.75rem);
+            text-align: left;
+            border: 1px solid #ddd;
+            font-size: clamp(0.75rem, 1.4vw, 0.85rem);
+            max-width: 180px;
+            overflow-wrap: break-word;
+        }
+
+        .dark-mode th, .dark-mode td {
+            border: 1px solid #444;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+
+        .dark-mode tr:nth-child(even) {
+            background-color: #3B4A6B;
+        }
+
+        tr:hover td {
+            background-color: #F1FAF9;
+        }
+
+        .dark-mode tr:hover td {
+            background-color: #4A5A7A;
+        }
+
+        th {
+            background-color: #2D6B69;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .dark-mode th {
+            background-color: #4B9F9C;
+        }
+
+        th:hover {
+            background-color: #1E4B4A;
+        }
+
+        .dark-mode th:hover {
+            background-color: #3A7C7A;
+        }
+
+        .highlight {
+            background-color: #FFF3CD;
+        }
+
+        .dark-mode .highlight {
+            background-color: #6B4E31;
+        }
+
+        .tooltip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted #2D6B69;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            background-color: #2D6B69;
+            color: #fff;
+            padding: 0.4rem;
+            border-radius: 4px;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+            font-size: clamp(0.65rem, 1.4vw, 0.75rem);
+        }
+
+        .dark-mode .tooltip::after {
+            background-color: #4B9F9C;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mjx-chtml {
+            font-size: 0.8rem !important;
+            color: #2D3748;
+            display: inline-block;
+            padding: 0.2rem;
+            min-width: 50px;
+            vertical-align: middle;
+        }
+
+        .dark-mode .mjx-chtml {
+            color: #E2E8F0;
+        }
+
+        th[aria-sort="ascending"]::after {
+            content: "\f0de";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-left: 0.4rem;
+        }
+
+        th[aria-sort="descending"]::after {
+            content: "\f0dd";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-left: 0.4rem;
+        }
+
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: #28A745;
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.error {
+            background-color: #DC3545;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .error-message {
+            color: #DC3545;
+            font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+            margin-top: 0.5rem;
+        }
+
+        .reset-button {
+            background-color: #6C757D;
+            color: #fff;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .reset-button:hover {
+            background-color: #5A6268;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            tbody tr {
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+            tbody td {
+                display: block;
+                text-align: left;
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                padding: 0.5rem;
+            }
+            tbody td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0.5rem;
+                font-weight: 600;
+                color: #2D6B69;
+            }
+            .dark-mode tbody td::before {
+                color: #4B9F9C;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .calc-section select,
+            .calc-section input,
+            .search-box {
+                max-width: 100%;
+            }
+            .export-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            th, td {
+                padding: 0.4rem;
+                font-size: 0.8rem;
+            }
+            .calc-section select,
+            .calc-section input,
+            .search-box {
+                max-width: 250px;
+            }
+        }
+
+        @media (min-width: 1921px) {
+            .container {
+                max-width: 80vw;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            th, td {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .calc-section select,
+            .calc-section input,
+            .search-box {
+                max-width: 350px;
+                font-size: 1rem;
+            }
+            .export-buttons button,
+            .theme-toggle,
+            .reset-button {
+                padding: 0.7rem 1.2rem;
+                font-size: 1rem;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 1.2rem;
+            right: 1.2rem;
+            background-color: #2D6B69;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: clamp(35px, 4vw, 45px);
+            height: clamp(35px, 4vw, 45px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, background-color 0.3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .dark-mode .back-to-top {
+            background-color: #4B9F9C;
+        }
+
+        .back-to-top:hover,
+        .dark-mode .back-to-top:hover {
+            background-color: #F28C38;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Taux Fiscaux Appliqués au Maroc en 2025</h1>
+        <div class="controls">
+            <div class="calc-section">
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" class="search-box" placeholder="Rechercher une taxe (ex: IR, TVA)" aria-label="Rechercher une taxe">
+                    <button class="reset-button" onclick="resetSearch()" aria-label="Réinitialiser la recherche"><i class="fas fa-times"></i></button>
+                </div>
+                <label for="taxType" class="tooltip" data-tooltip="Choisissez le type de taxe à calculer">Type de taxe</label>
+                <select id="taxType" aria-label="Sélectionner type de taxe" onchange="toggleInputFields()">
+                    <option value="ir">Impôt sur le Revenu (IR) - Barème progressif</option>
+                    <option value="ir_foncier">IR - Revenus fonciers</option>
+                    <option value="ir_plusvalue">IR - Plus-values immobilières</option>
+                    <option value="ir_dividendes">IR - Dividendes</option>
+                    <option value="is">Impôt sur les Sociétés (IS)</option>
+                    <option value="tva">Taxe sur la Valeur Ajoutée (TVA)</option>
+                    <option value="taxe_fonciere">Taxe foncière</option>
+                    <option value="droits_enregistrement">Droits d'enregistrement</option>
+                    <option value="ssc">Contribution Sociale de Solidarité (SSC)</option>
+                    <option value="taxe_jeux">Taxe sur les jeux de hasard</option>
+                    <option value="taxe_assurance">Taxe sur les contrats d'assurance</option>
+                    <option value="droits_douane">Droits de douane</option>
+                </select>
+                <label for="calcInput" class="tooltip" data-tooltip="Entrez le montant de base (ex: salaire, bénéfice, valeur)">Montant (MAD)</label>
+                <input type="number" id="calcInput" placeholder="Ex: 60000 pour salaire brut" aria-label="Saisir montant pour calcul" min="0">
+                <label for="familyMembers" class="tooltip hidden" data-tooltip="Nombre de personnes à charge (max 6)" id="familyMembersLabel">Personnes à charge</label>
+                <input type="number" id="familyMembers" class="hidden" placeholder="Ex: 2" aria-label="Nombre de personnes à charge" min="0" value="0">
+                <label for="socialContributions" class="tooltip hidden" data-tooltip="Cotisations sociales déductibles" id="socialContributionsLabel">Cotisations sociales (MAD)</label>
+                <input type="number" id="socialContributions" class="hidden" placeholder="Ex: 5000" aria-label="Cotisations sociales" min="0" value="0">
+                <label for="professionalFees" class="tooltip hidden" data-tooltip="Frais professionnels (max 30% du revenu brut)" id="professionalFeesLabel">Frais professionnels (MAD)</label>
+                <input type="number" id="professionalFees" class="hidden" placeholder="Ex: 10000" aria-label="Frais professionnels" min="0" value="0">
+                <label for="acquisitionPrice" class="tooltip hidden" data-tooltip="Prix d'achat du bien (pour plus-value)" id="acquisitionPriceLabel">Prix d'acquisition (MAD)</label>
+                <input type="number" id="acquisitionPrice" class="hidden" placeholder="Ex: 600000" aria-label="Prix d'acquisition" min="0" value="0">
+                <button onclick="calculateTax()" aria-label="Calculer la taxe">Calculer</button>
+                <div class="calc-result" id="calcResult"></div>
+            </div>
+            <div class="export-buttons">
+                <button onclick="exportToPDF()" aria-label="Exporter en PDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                <button onclick="exportToCSV()" aria-label="Exporter en CSV"><i class="fas fa-file-csv"></i> CSV</button>
+                <button onclick="exportToExcel()" aria-label="Exporter en Excel"><i class="fas fa-file-excel"></i> Excel</button>
+                <button class="theme-toggle" aria-label="Basculer entre thème clair et sombre"><i class="fas fa-moon"></i> Mode Sombre</button>
+            </div>
+        </div>
+        <table id="taxTable" role="table">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)" aria-sort="none">Nom de la taxe</th>
+                    <th onclick="sortTable(1)" aria-sort="none">Types d'entités concernées</th>
+                    <th onclick="sortTable(2)" aria-sort="none">Formule de calcul</th>
+                    <th onclick="sortTable(3)" aria-sort="none">Description explicative</th>
+                </tr>
+            </thead>
+            <tbody id="taxTableBody">
+                <tr>
+                    <td data-label="Nom de la taxe">Impôt sur le Revenu (IR) - Barème progressif</td>
+                    <td data-label="Types d'entités">Personnes physiques (salariés, indépendants, agriculteurs avec CA > 5M MAD), non-résidents sur revenus de source marocaine ; entreprises individuelles non optant pour l'IS.</td>
+                    <td data-label="Formule de calcul">\(\text{IR} = \text{Revenu net global} \times \text{Taux progressif}\), où \(\text{Revenu net global} = \text{Revenu brut} - (\text{cotisations sociales} + \text{frais professionnels (max 30\%)} + \text{abattements familiaux (500 MAD/personne)})\). Barème 2025 : 0% (0-30k MAD) ; 10% (30k-50k) ; 20% (50k-60k) ; 30% (60k-80k) ; 34% (80k-150k) ; 36% (150k-180k) ; 37% (>180k).</td>
+                    <td data-label="Description">Taxe sur revenus personnels (salaires, loyers). En 2025, taux max réduit de 38% à 37%, abattement familial 500 MAD/enfant. Exonération pour agriculteurs avec CA < 5M MAD. <b>Exemple</b>: Salaire brut 60k MAD, déductions 15k MAD → Revenu net = 45k MAD → IR = 4,5k MAD. <i>(CGI, Art. 73)</i> <span class="tooltip" data-tooltip="Revenu net global : revenus après déductions fiscales.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Impôt sur le Revenu (IR) - Revenus fonciers</td>
+                    <td data-label="Types d'entités">Propriétaires immobiliers (personnes physiques ou morales).</td>
+                    <td data-label="Formule de calcul">\(\text{IR}_{\text{foncier}} = \text{Revenu brut locatif} \times (1 - 0.4) \times \text{Taux}\), Taux : 10% (<120k MAD/an) ; 15% (>120k).</td>
+                    <td data-label="Description">Taxe sur loyers. Abattement de 40% pour frais. Exonérations pour logements sociaux en 2025. <b>Exemple</b>: Loyer brut 100k MAD/an → Net = 60k → IR = 6k MAD. <i>(CGI, Art. 61)</i> <span class="tooltip" data-tooltip="Abattement : réduction pour frais d'entretien.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Impôt sur le Revenu (IR) - Plus-values immobilières</td>
+                    <td data-label="Types d'entités">Vendeurs de biens immobiliers (personnes physiques ou entreprises).</td>
+                    <td data-label="Formule de calcul">\(\text{IR}_{\text{plus-value}} = (\text{Prix vente} - \text{Prix acquisition ajusté}) \times 0.2\), minimum 3% \times \text{Prix vente}. Abattement 70% si réinvesti jusqu'en 2030.</td>
+                    <td data-label="Description">Taxe sur profits de vente immobilière. Abattement 70% prolongé en 2025. <b>Exemple</b>: Vente 1M MAD, acquisition 600k MAD → Gain = 400k → IR = 80k MAD. <i>(CGI, Art. 247-XXXV)</i> <span class="tooltip" data-tooltip="Prix acquisition ajusté : coût initial corrigé par inflation.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Impôt sur le Revenu (IR) - Dividendes</td>
+                    <td data-label="Types d'entités">Actionnaires recevant des dividendes (personnes physiques).</td>
+                    <td data-label="Formule de calcul">\(\text{IR}_{\text{dividendes}} = \text{Dividendes bruts} \times 0.125\).</td>
+                    <td data-label="Description">Taxe sur profits d'actions, retenue à la source. En 2025, taux à 12,5%. <b>Exemple</b>: Dividendes 10k MAD → IR = 1,25k MAD. <i>(CGI, Art. 247-XXXVII-C)</i> <span class="tooltip" data-tooltip="Retenue à la source : impôt prélevé par l'émetteur.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Impôt sur les Sociétés (IS)</td>
+                    <td data-label="Types d'entités">Sociétés, entreprises commerciales, industrielles, publiques à but lucratif.</td>
+                    <td data-label="Formule de calcul">\(\text{IS} = \text{Bénéfice net fiscal} \times \text{Taux}\), Taux 2025 : 18,75%-30% (selon bénéfice/zone) ; 39,25% (banques/assurances). Minimum : 0,25% \times \text{CA}.</td>
+                    <td data-label="Description">Taxe sur profits des entreprises. En 2025, incitations pour zones spéciales. <b>Exemple</b>: Bénéfice 500k MAD, taux 20% → IS = 100k MAD. <i>(CGI, Art. 6)</i> <span class="tooltip" data-tooltip="Bénéfice net fiscal : profit après déductions.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Taxe sur la Valeur Ajoutée (TVA)</td>
+                    <td data-label="Types d'entités">Entreprises industrielles, commerciales, artisanales, libérales, importateurs.</td>
+                    <td data-label="Formule de calcul">\(\text{TVA} = (\text{Prix vente HT} - \text{Achats HT}) \times \text{Taux}\), Taux : 20% (standard) ; 7% (produits de base) ; 10% (eau, électricité <100kWh).</td>
+                    <td data-label="Description">Taxe sur achats/ventes. En 2025, exonérations pour bovins, électricité à 18%. <b>Exemple</b>: Vente 120k MAD HT, achats 50k MAD HT, taux 20% → TVA = 14k MAD. <i>(CGI, Art. 115 bis)</i> <span class="tooltip" data-tooltip="HT : hors taxes, prix sans TVA.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Taxe foncière (Taxe urbaine)</td>
+                    <td data-label="Types d'entités">Propriétaires immobiliers (personnes physiques ou entreprises).</td>
+                    <td data-label="Formule de calcul">\(\text{Taxe foncière} = \text{Valeur locative cadastrale} \times \text{Taux communal (10-30\%)}\).</td>
+                    <td data-label="Description">Taxe annuelle sur propriété immobilière. <b>Exemple</b>: Valeur locative 100k MAD, taux 15% → Taxe = 15k MAD. <i>(CGI, Art. 7)</i> <span class="tooltip" data-tooltip="Valeur locative : loyer annuel théorique.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Droits d'enregistrement</td>
+                    <td data-label="Types d'entités">Parties à des actes juridiques (vendeurs/acheteurs immobiliers, contrats).</td>
+                    <td data-label="Formule de calcul">\(\text{Droits} = \text{Valeur acte} \times \text{Taux (4-6\%)}\).</td>
+                    <td data-label="Description">Taxe sur contrats. <b>Exemple</b>: Achat 1M MAD, taux 5% → Droits = 50k MAD. <i>(CGI, Art. 127)</i> <span class="tooltip" data-tooltip="Valeur acte : montant de la transaction.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Contribution Sociale de Solidarité (SSC)</td>
+                    <td data-label="Types d'entités">Entreprises et personnes physiques imposables à l'IS ou IR.</td>
+                    <td data-label="Formule de calcul">\(\text{SSC} = \text{Bénéfice net fiscal} \times 0.02\).</td>
+                    <td data-label="Description">Taxe pour solidarité sociale. <b>Exemple</b>: Bénéfice 1M MAD → SSC = 20k MAD. <i>(CGI, Art. 247)</i> <span class="tooltip" data-tooltip="Solidarité sociale : fonds pour santé, éducation.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Taxe sur les jeux de hasard</td>
+                    <td data-label="Types d'entités">Opérateurs et participants à jeux/paris (loterie, casinos).</td>
+                    <td data-label="Formule de calcul">\(\text{Taxe} = \text{Gains bruts} \times 0.3 + \text{SSC}\).</td>
+                    <td data-label="Description">Taxe sur gains de jeux. <b>Exemple</b>: Gain 10k MAD → Taxe = 3k MAD + SSC. <i>(CGI, Art. 15)</i> <span class="tooltip" data-tooltip="Gains bruts : montant total avant déductions.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Taxe sur les contrats d'assurance</td>
+                    <td data-label="Types d'entités">Assureurs et assurés (entreprises et particuliers).</td>
+                    <td data-label="Formule de calcul">\(\text{Taxe} = \text{Primes d'assurance} \times \text{Taux (7-30\%)}\).</td>
+                    <td data-label="Description">Taxe sur polices d'assurance. <b>Exemple</b>: Prime 5k MAD, taux 10% → Taxe = 500 MAD. <i>(CGI, Art. 247)</i> <span class="tooltip" data-tooltip="Prime : coût de l'assurance.">ℹ</span></td>
+                </tr>
+                <tr>
+                    <td data-label="Nom de la taxe">Droits de douane</td>
+                    <td data-label="Types d'entités">Importateurs (entreprises commerciales).</td>
+                    <td data-label="Formule de calcul">\(\text{Droits} = \text{Valeur en douane} \times \text{Taux (0-200\%)}\).</td>
+                    <td data-label="Description">Taxe sur importations. <b>Exemple</b>: Bien importé 100k MAD, taux 20% → Droits = 20k MAD. <i>(CGI, Art. 247)</i> <span class="tooltip" data-tooltip="Valeur en douane : valeur déclarée des biens importés.">ℹ</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="toast" class="toast"></div>
+        <button class="back-to-top" aria-label="Retour en haut"><i class="fas fa-arrow-up"></i></button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.3/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        // Initialiser MathJax
+        MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] },
+            svg: { fontCache: 'global' },
+            startup: { ready: () => MathJax.startup.defaultReady() }
+        };
+        function renderMath() {
+            MathJax.typesetPromise().catch(err => console.error('MathJax error:', err));
+        }
+        window.addEventListener('load', renderMath);
+
+        // Données pour exportation
+        const tableData = [
+            {
+                "Nom de la taxe": "Impôt sur le Revenu (IR) - Barème progressif",
+                "Types d'entités": "Personnes physiques (salariés, indépendants, agriculteurs avec CA > 5M MAD), non-résidents sur revenus de source marocaine ; entreprises individuelles non optant pour l'IS.",
+                "Formule de calcul": "IR = Revenu net global × Taux progressif, où Revenu net global = Revenu brut - (cotisations sociales + frais professionnels (max 30%) + abattements familiaux (500 MAD/personne)). Barème 2025 : 0% (0-30k MAD) ; 10% (30k-50k) ; 20% (50k-60k) ; 30% (60k-80k) ; 34% (80k-150k) ; 36% (150k-180k) ; 37% (>180k).",
+                "Description explicative": "Taxe sur revenus personnels (salaires, loyers). En 2025, taux max réduit de 38% à 37%, abattement familial 500 MAD/enfant. Exonération pour agriculteurs avec CA < 5M MAD. Exemple: Salaire brut 60k MAD, déductions 15k MAD → Revenu net = 45k MAD → IR = 4,5k MAD. (CGI, Art. 73)"
+            },
+            {
+                "Nom de la taxe": "Impôt sur le Revenu (IR) - Revenus fonciers",
+                "Types d'entités": "Propriétaires immobiliers (personnes physiques ou morales).",
+                "Formule de calcul": "IR_foncier = Revenu brut locatif × (1 - 0.4) × Taux, Taux : 10% (<120k MAD/an) ; 15% (>120k).",
+                "Description explicative": "Taxe sur loyers. Abattement de 40% pour frais. Exonérations pour logements sociaux en 2025. Exemple: Loyer brut 100k MAD/an → Net = 60k → IR = 6k MAD. (CGI, Art. 61)"
+            },
+            {
+                "Nom de la taxe": "Impôt sur le Revenu (IR) - Plus-values immobilières",
+                "Types d'entités": "Vendeurs de biens immobiliers (personnes physiques ou entreprises).",
+                "Formule de calcul": "IR_plus-value = (Prix vente - Prix acquisition ajusté) × 0.2, minimum 3% × Prix vente. Abattement 70% si réinvesti jusqu'en 2030.",
+                "Description explicative": "Taxe sur profits de vente immobilière. Abattement 70% prolongé en 2025. Exemple: Vente 1M MAD, acquisition 600k MAD → Gain = 400k → IR = 80k MAD. (CGI, Art. 247-XXXV)"
+            },
+            {
+                "Nom de la taxe": "Impôt sur le Revenu (IR) - Dividendes",
+                "Types d'entités": "Actionnaires recevant des dividendes (personnes physiques).",
+                "Formule de calcul": "IR_dividendes = Dividendes bruts × 0.125.",
+                "Description explicative": "Taxe sur profits d'actions, retenue à la source. En 2025, taux à 12,5%. Exemple: Dividendes 10k MAD → IR = 1,25k MAD. (CGI, Art. 247-XXXVII-C)"
+            },
+            {
+                "Nom de la taxe": "Impôt sur les Sociétés (IS)",
+                "Types d'entités": "Sociétés, entreprises commerciales, industrielles, publiques à but lucratif.",
+                "Formule de calcul": "IS = Bénéfice net fiscal × Taux, Taux 2025 : 18,75%-30% (selon bénéfice/zone) ; 39,25% (banques/assurances). Minimum : 0,25% × CA.",
+                "Description explicative": "Taxe sur profits des entreprises. En 2025, incitations pour zones spéciales. Exemple: Bénéfice 500k MAD, taux 20% → IS = 100k MAD. (CGI, Art. 6)"
+            },
+            {
+                "Nom de la taxe": "Taxe sur la Valeur Ajoutée (TVA)",
+                "Types d'entités": "Entreprises industrielles, commerciales, artisanales, libérales, importateurs.",
+                "Formule de calcul": "TVA = (Prix vente HT - Achats HT) × Taux, Taux : 20% (standard) ; 7% (produits de base) ; 10% (eau, électricité <100kWh).",
+                "Description explicative": "Taxe sur achats/ventes. En 2025, exonérations pour bovins, électricité à 18%. Exemple: Vente 120k MAD HT, achats 50k MAD HT, taux 20% → TVA = 14k MAD. (CGI, Art. 115 bis)"
+            },
+            {
+                "Nom de la taxe": "Taxe foncière (Taxe urbaine)",
+                "Types d'entités": "Propriétaires immobiliers (personnes physiques ou entreprises).",
+                "Formule de calcul": "Taxe foncière = Valeur locative cadastrale × Taux communal (10-30%).",
+                "Description explicative": "Taxe annuelle sur propriété immobilière. Exemple: Valeur locative 100k MAD, taux 15% → Taxe = 15k MAD. (CGI, Art. 7)"
+            },
+            {
+                "Nom de la taxe": "Droits d'enregistrement",
+                "Types d'entités": "Parties à des actes juridiques (vendeurs/acheteurs immobiliers, contrats).",
+                "Formule de calcul": "Droits = Valeur acte × Taux (4-6%).",
+                "Description explicative": "Taxe sur contrats. Exemple: Achat 1M MAD, taux 5% → Droits = 50k MAD. (CGI, Art. 127)"
+            },
+            {
+                "Nom de la taxe": "Contribution Sociale de Solidarité (SSC)",
+                "Types d'entités": "Entreprises et personnes physiques imposables à l'IS ou IR.",
+                "Formule de calcul": "SSC = Bénéfice net fiscal × 0.02.",
+                "Description explicative": "Taxe pour solidarité sociale. Exemple: Bénéfice 1M MAD → SSC = 20k MAD. (CGI, Art. 247)"
+            },
+            {
+                "Nom de la taxe": "Taxe sur les jeux de hasard",
+                "Types d'entités": "Opérateurs et participants à jeux/paris (loterie, casinos).",
+                "Formule de calcul": "Taxe = Gains bruts × 0.3 + SSC.",
+                "Description explicative": "Taxe sur gains de jeux. Exemple: Gain 10k MAD → Taxe = 3k MAD + SSC. (CGI, Art. 15)"
+            },
+            {
+                "Nom de la taxe": "Taxe sur les contrats d'assurance",
+                "Types d'entités": "Assureurs et assurés (entreprises et particuliers).",
+                "Formule de calcul": "Taxe = Primes d'assurance × Taux (7-30%).",
+                "Description explicative": "Taxe sur polices d'assurance. Exemple: Prime 5k MAD, taux 10% → Taxe = 500 MAD. (CGI, Art. 247)"
+            },
+            {
+                "Nom de la taxe": "Droits de douane",
+                "Types d'entités": "Importateurs (entreprises commerciales).",
+                "Formule de calcul": "Droits = Valeur en douane × Taux (0-200%).",
+                "Description explicative": "Taxe sur importations. Exemple: Bien importé 100k MAD, taux 20% → Droits = 20k MAD. (CGI, Art. 247)"
+            }
+        ];
+
+        // Thème persistant
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').innerHTML = '<i class="fas fa-sun"></i> Mode Clair';
+        }
+
+        document.querySelector('.theme-toggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.querySelector('.theme-toggle').innerHTML = isDark
+                ? '<i class="fas fa-sun"></i> Mode Clair'
+                : '<i class="fas fa-moon"></i> Mode Sombre';
+            renderMath();
+        });
+
+        // Afficher/masquer les champs en fonction du type de taxe
+        function toggleInputFields() {
+            const taxType = document.getElementById('taxType').value;
+            const familyMembers = document.getElementById('familyMembers');
+            const familyMembersLabel = document.getElementById('familyMembersLabel');
+            const socialContributions = document.getElementById('socialContributions');
+            const socialContributionsLabel = document.getElementById('socialContributionsLabel');
+            const professionalFees = document.getElementById('professionalFees');
+            const professionalFeesLabel = document.getElementById('professionalFeesLabel');
+            const acquisitionPrice = document.getElementById('acquisitionPrice');
+            const acquisitionPriceLabel = document.getElementById('acquisitionPriceLabel');
+
+            familyMembers.classList.add('hidden');
+            familyMembersLabel.classList.add('hidden');
+            socialContributions.classList.add('hidden');
+            socialContributionsLabel.classList.add('hidden');
+            professionalFees.classList.add('hidden');
+            professionalFeesLabel.classList.add('hidden');
+            acquisitionPrice.classList.add('hidden');
+            acquisitionPriceLabel.classList.add('hidden');
+
+            if (taxType === 'ir') {
+                familyMembers.classList.remove('hidden');
+                familyMembersLabel.classList.remove('hidden');
+                socialContributions.classList.remove('hidden');
+                socialContributionsLabel.classList.remove('hidden');
+                professionalFees.classList.remove('hidden');
+                professionalFeesLabel.classList.remove('hidden');
+            } else if (taxType === 'ir_plusvalue') {
+                acquisitionPrice.classList.remove('hidden');
+                acquisitionPriceLabel.classList.remove('hidden');
+            }
+        }
+        toggleInputFields(); // Initialiser à la première charge
+
+        // Recherche dynamique avec normalisation des accents
+        let searchTimeout;
+        document.querySelector('.search-box').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const searchTerm = e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const rows = document.querySelectorAll('#taxTableBody tr');
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    const match = text.includes(searchTerm);
+                    row.style.display = match ? '' : 'none';
+                    row.classList.toggle('highlight', match && searchTerm !== '');
+                });
+                renderMath();
+            }, 300);
+        });
+
+        // Réinitialiser la recherche
+        function resetSearch() {
+            const searchBox = document.querySelector('.search-box');
+            searchBox.value = '';
+            const rows = document.querySelectorAll('#taxTableBody tr');
+            rows.forEach(row => {
+                row.style.display = '';
+                row.classList.remove('highlight');
+            });
+            renderMath();
+        }
+
+        // Afficher notification toast
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.toggle('error', isError);
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Calcul de taxe optimisé
+        function calculateTax() {
+            const taxType = document.getElementById('taxType').value;
+            const input = parseFloat(document.getElementById('calcInput').value) || 0;
+            const familyMembers = parseInt(document.getElementById('familyMembers').value) || 0;
+            const socialContributions = parseFloat(document.getElementById('socialContributions').value) || 0;
+            const professionalFees = parseFloat(document.getElementById('professionalFees').value) || 0;
+            const acquisitionPrice = parseFloat(document.getElementById('acquisitionPrice').value) || 0;
+            let result = '';
+
+            console.log('Calcul déclenché:', { taxType, input, familyMembers, socialContributions, professionalFees, acquisitionPrice });
+
+            if (input < 0 || socialContributions < 0 || professionalFees < 0 || familyMembers < 0 || acquisitionPrice < 0) {
+                result = '<span class="error-message">Erreur : Les montants et le nombre de personnes ne peuvent pas être négatifs.</span>';
+            } else if (familyMembers > 6 && taxType === 'ir') {
+                result = '<span class="error-message">Erreur : Maximum 6 personnes à charge pour abattement.</span>';
+            } else if (professionalFees > input * 0.3 && taxType === 'ir') {
+                result = '<span class="error-message">Erreur : Les frais professionnels ne peuvent pas dépasser 30% du revenu brut.</span>';
+            } else if (taxType === 'ir_plusvalue' && acquisitionPrice >= input) {
+                result = '<span class="error-message">Erreur : Le prix d\'acquisition doit être inférieur au prix de vente.</span>';
+            } else if (input === 0) {
+                result = '<span class="error-message">Erreur : Veuillez entrer un montant valide.</span>';
+            } else {
+                let tableContent = '<table style="width:100%;border-collapse:collapse;"><tr><th style="border:1px solid #ddd;padding:0.5rem;">Description</th><th style="border:1px solid #ddd;padding:0.5rem;">Montant (MAD)</th></tr>';
+
+                if (taxType === 'ir') {
+                    const familyDeduction = 500 * familyMembers;
+                    const net = input - socialContributions - professionalFees - familyDeduction;
+                    let ir = 0;
+                    if (net < 0) {
+                        result = '<span class="error-message">Erreur : Revenu net imposable négatif.</span>';
+                    } else {
+                        if (net <= 30000) ir = 0;
+                        else if (net <= 50000) ir = (net - 30000) * 0.1;
+                        else if (net <= 60000) ir = 2000 + (net - 50000) * 0.2;
+                        else if (net <= 80000) ir = 4000 + (net - 60000) * 0.3;
+                        else if (net <= 150000) ir = 10000 + (net - 80000) * 0.34;
+                        else if (net <= 180000) ir = 33800 + (net - 150000) * 0.36;
+                        else ir = 44600 + (net - 180000) * 0.37;
+                        tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Revenu brut</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Cotisations sociales</td><td style="border:1px solid #ddd;padding:0.5rem;">${socialContributions.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Frais professionnels</td><td style="border:1px solid #ddd;padding:0.5rem;">${professionalFees.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Abattement familial (${familyMembers} pers.)</td><td style="border:1px solid #ddd;padding:0.5rem;">${familyDeduction.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Revenu net imposable</td><td style="border:1px solid #ddd;padding:0.5rem;">${net.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt calculé (IR)</td><td style="border:1px solid #ddd;padding:0.5rem;">${ir.toFixed(2)}</td></tr> +
+                                       <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Exonération si CA agricole < 5M MAD.</td></tr>;
+                    }
+                } else if (taxType === 'ir_foncier') {
+                    const net = input * (1 - 0.4);
+                    const rate = net <= 120000 ? 0.1 : 0.15;
+                    const ir = net * rate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Revenu brut locatif</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Abattement (40%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${(input * 0.4).toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Revenu net</td><td style="border:1px solid #ddd;padding:0.5rem;">${net.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt (IR foncier, ${rate * 100}%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${ir.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Exonération pour logements sociaux.</td></tr>;
+                } else if (taxType === 'ir_plusvalue') {
+                    const gain = input - acquisitionPrice;
+                    const ir = Math.max(gain * 0.2, input * 0.03);
+                    const reinvested = confirm('Le gain est-il réinvesti (abattement 70% jusqu\'en 2030) ?') ? ir * 0.3 : ir;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Prix de vente</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Prix d'acquisition</td><td style="border:1px solid #ddd;padding:0.5rem;">${acquisitionPrice.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Gain</td><td style="border:1px solid #ddd;padding:0.5rem;">${gain.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt (IR plus-value)</td><td style="border:1px solid #ddd;padding:0.5rem;">${reinvested.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Abattement 70% si réinvesti d'ici 2030.</td></tr>;
+                } else if (taxType === 'ir_dividendes') {
+                    const ir = input * 0.125;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Dividendes bruts</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt (IR dividendes, 12,5%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${ir.toFixed(2)}</td></tr>;
+                } else if (taxType === 'is') {
+                    const isRate = input <= 1000000 ? 0.2 : input <= 5000000 ? 0.25 : 0.3;
+                    const is = input * isRate;
+                    const minTax = input * 0.0025;
+                    const finalTax = Math.max(is, minTax);
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Bénéfice net</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt standard (${isRate * 100}%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${is.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Minimum (0,25% CA)</td><td style="border:1px solid #ddd;padding:0.5rem;">${minTax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Impôt final (IS)</td><td style="border:1px solid #ddd;padding:0.5rem;">${finalTax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Taux réduit pour zones spéciales.</td></tr>;
+                } else if (taxType === 'tva') {
+                    const purchases = input * 0.6;
+                    const tvaRate = confirm('Utiliser le taux standard de 20% ? (Sinon, 7% pour produits de base)') ? 0.2 : 0.07;
+                    const tva = (input - purchases) * tvaRate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Ventes HT</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Achats HT (est. 60%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${purchases.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Base taxable</td><td style="border:1px solid #ddd;padding:0.5rem;">${(input - purchases).toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">TVA due (${tvaRate * 100}%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tva.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Exonération pour exportations, bovins.</td></tr>;
+                } else if (taxType === 'taxe_fonciere') {
+                    const rate = 0.15;
+                    const tax = input * rate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Valeur locative</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Taxe foncière (15%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Exonération pour résidences principales (5 ans).</td></tr>;
+                } else if (taxType === 'droits_enregistrement') {
+                    const rate = 0.05;
+                    const tax = input * rate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Valeur acte</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Droits d'enregistrement (5%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Exonération pour actes FIFA 2025.</td></tr>;
+                } else if (taxType === 'ssc') {
+                    const tax = input * 0.02;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Bénéfice net</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">SSC (2%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr>;
+                } else if (taxType === 'taxe_jeux') {
+                    const tax = input * 0.3;
+                    const ssc = input * 0.02;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Gains bruts</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Taxe jeux (30%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">SSC (2%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${ssc.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Total</td><td style="border:1px solid #ddd;padding:0.5rem;">${(tax + ssc).toFixed(2)}</td></tr>;
+                } else if (taxType === 'taxe_assurance') {
+                    const rate = 0.1;
+                    const tax = input * rate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Prime d'assurance</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Taxe assurance (10%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr>;
+                } else if (taxType === 'droits_douane') {
+                    const rate = confirm('Utiliser le taux standard de 20% ? (Sinon, 0% pour accords UE/USA)') ? 0.2 : 0;
+                    const tax = input * rate;
+                    tableContent += <tr><td style="border:1px solid #ddd;padding:0.5rem;">Valeur en douane</td><td style="border:1px solid #ddd;padding:0.5rem;">${input.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Droits de douane (${rate * 100}%)</td><td style="border:1px solid #ddd;padding:0.5rem;">${tax.toFixed(2)}</td></tr> +
+                                   <tr><td style="border:1px solid #ddd;padding:0.5rem;">Note</td><td style="border:1px solid #ddd;padding:0.5rem;">Taux variable selon accords commerciaux.</td></tr>;
+                }
+                tableContent += '</table>';
+                result = tableContent;
+            }
+            document.getElementById('calcResult').innerHTML = result;
+        }
+
+        // Tri du tableau
+        function sortTable(n) {
+            const table = document.getElementById('taxTable');
+            let switching = true;
+            let dir = "asc";
+            let switchcount = 0;
+            const headers = table.getElementsByTagName("TH");
+            for (let h of headers) {
+                h.setAttribute("aria-sort", "none");
+            }
+            headers[n].setAttribute("aria-sort", "ascending");
+
+            while (switching) {
+                switching = false;
+                const rows = table.getElementsByTagName("TR");
+                for (let i = 1; i < (rows.length - 1); i++) {
+                    let shouldSwitch = false;
+                    const x = rows[i].getElementsByTagName("TD")[n];
+                    const y = rows[i + 1].getElementsByTagName("TD")[n];
+                    const xText = x.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    const yText = y.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    if (dir === "asc") {
+                        if (xText > yText) {
+                            shouldSwitch = true;
+                        }
+                    } else if (dir === "desc") {
+                        if (xText < yText) {
+                            shouldSwitch = true;
+                        }
+                    }
+                    if (shouldSwitch) {
+                        rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                        switching = true;
+                        switchcount++;
+                    }
+                }
+                if (switchcount === 0 && dir === "asc") {
+                    dir = "desc";
+                    headers[n].setAttribute("aria-sort", "descending");
+                    switching = true;
+                }
+            }
+            renderMath();
+        }
+
+        // Export PDF
+        function exportToPDF() {
+            const visibleRows = document.querySelectorAll('#taxTableBody tr:not([style*="display: none"])');
+            if (visibleRows.length === 0) {
+                showToast('Erreur : Aucun contenu à exporter.', true);
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            doc.setFontSize(12);
+            doc.text("Taux Fiscaux Maroc 2025", 10, 10);
+            doc.setFontSize(7);
+            doc.text("Source : DGI Maroc, Loi de Finances 2025", 10, 15);
+            doc.autoTable({
+                html: '#taxTable',
+                startY: 20,
+                theme: 'striped',
+                headStyles: { fillColor: [45, 107, 105], textColor: [255, 255, 255], fontSize: 7 },
+                bodyStyles: { fontSize: 6, cellPadding: 1.5 },
+                columnStyles: {
+                    0: { cellWidth: 20 },
+                    1: { cellWidth: 35 },
+                    2: { cellWidth: 45 },
+                    3: { cellWidth: 75 }
+                },
+                margin: { top: 20, left: 10, right: 10 },
+                didParseCell: function(data) {
+                    if (data.column.index === 2 || data.column.index === 3) {
+                        data.cell.text = data.cell.text.map(t => t.replace(/\\\[|\\\]/g, ''));
+                    }
+                },
+                didDrawPage: function(data) {
+                    doc.setFontSize(6);
+                    doc.text(Généré le ${new Date().toLocaleDateString('fr-FR')}, 10, doc.internal.pageSize.height - 10);
+                }
+            });
+            doc.save('Taux_Fiscaux_Maroc_2025.pdf');
+            showToast('Export PDF réussi !');
+        }
+
+        // Export CSV
+        function exportToCSV() {
+            const visibleRows = document.querySelectorAll('#taxTableBody tr:not([style*="display: none"])');
+            if (visibleRows.length === 0) {
+                showToast('Erreur : Aucun contenu à exporter.', true);
+                return;
+            }
+            const filteredData = Array.from(visibleRows).map(row => {
+                const cells = row.getElementsByTagName('td');
+                return {
+                    "Nom de la taxe": cells[0].textContent,
+                    "Types d'entités": cells[1].textContent,
+                    "Formule de calcul": cells[2].textContent.replace(/\[.*?\]/g, ''),
+                    "Description explicative": cells[3].textContent.replace(/\[.*?\]/g, '')
+                };
+            });
+            const csv = Papa.unparse(filteredData, {
+                quotes: true,
+                delimiter: ',',
+                header: true,
+                encoding: 'utf-8'
+            });
+            const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Taux_Fiscaux_Maroc_2025.csv';
+            link.click();
+            URL.revokeObjectURL(link.href);
+            showToast('Export CSV réussi !');
+        }
+
+        // Export Excel
+        function exportToExcel() {
+            const visibleRows = document.querySelectorAll('#taxTableBody tr:not([style*="display: none"])');
+            if (visibleRows.length === 0) {
+                showToast('Erreur : Aucun contenu à exporter.', true);
+                return;
+            }
+            const filteredData = Array.from(visibleRows).map(row => {
+                const cells = row.getElementsByTagName('td');
+                return {
+                    "Nom de la taxe": cells[0].textContent,
+                    "Types d'entités": cells[1].textContent,
+                    "Formule de calcul": cells[2].textContent.replace(/\[.*?\]/g, ''),
+                    "Description explicative": cells[3].textContent.replace(/\[.*?\]/g, '')
+                };
+            });
+            const ws = XLSX.utils.json_to_sheet(filteredData, { header: ["Nom de la taxe", "Types d'entités", "Formule de calcul", "Description explicative"] });
+            ws['!cols'] = [{ wch: 20 }, { wch: 35 }, { wch: 45 }, { wch: 75 }];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Taux Fiscaux 2025');
+            XLSX.writeFile(wb, 'Taux_Fiscaux_Maroc_2025.xlsx');
+            showToast('Export Excel réussi !');
+        }
+
+        // Bouton retour en haut
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
